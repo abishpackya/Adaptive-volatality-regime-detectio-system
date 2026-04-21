@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volatility Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <div class="app-grid">
+        
+        <!-- Sidebar Control Panel -->
+        <aside class="control-panel">
+            <div class="brand">
+                <h1>VRD<span>.</span></h1>
+                <p>Regime Detector</p>
+            </div>
+
+            <form id="analyzeForm" class="input-stack">
+                <div class="input-group">
+                    <label>SYMBOL</label>
+                    <input type="text" id="symbol" value="AAPL" required>
+                </div>
+                <div class="input-group">
+                    <label>PERIOD</label>
+                    <select id="period">
+                        <option value="3mo">3 Months</option>
+                        <option value="6mo" selected>6 Months</option>
+                        <option value="1y">1 Year</option>
+                    </select>
+                </div>
+                <button type="submit" id="analyzeBtn">
+                    <span class="btn-text">RUN ANALYSIS</span>
+                </button>
+                <div id="errorBox" class="error-msg"></div>
+            </form>
+
+            <div class="status-bar">
+                <span class="status-dot"></span> System Ready
+            </div>
+        </aside>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            
+            <!-- Loader -->
+            <div id="loader" class="loader-overlay" style="display: none;">
+                <div class="spinner"></div>
+                <p>Processing Data...</p>
+            </div>
+
+            <!-- Results Container -->
+            <div id="resultSection" style="display: none;">
+                
+                <!-- Top Stats Bar -->
+                <header class="dashboard-header">
+                    <div class="symbol-block">
+                        <h2 id="symbolTitle">AAPL</h2>
+                        <span id="currentPrice">Analysis Results</span>
+                    </div>
+                    
+                    <div class="hero-decision">
+                        <span id="decisionBadge" class="decision-tag">BUY</span>
+                    </div>
+                </header>
+
+                
+
+                <!-- Metrics Grid -->
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Trend</span>
+                        <span id="trendValue" class="metric-value">Uptrend</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Regime</span>
+                        <span id="regimeValue" class="metric-value">Low</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Volatility</span>
+                        <span id="volValue" class="metric-value mono">0.014</span>
+                    </div>
+                    
+                    <!-- Updated Accuracy Card -->
+                    <div class="metric-card highlight">
+                        <span class="metric-label">Model Accuracy</span>
+                        <span id="modelAccuracy" class="metric-value mono">85%</span>
+                    </div>
+                    
+                    <div class="metric-card highlight">
+                        <span class="metric-label">Strategy Return</span>
+                        <span id="stratReturn" class="metric-value mono">+12.5%</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Win Rate</span>
+                        <span id="winRate" class="metric-value mono">65%</span>
+                    </div>
+                </section>
+
+                <!-- Main Chart Section -->
+                <section class="chart-section">
+                    <div class="chart-card wide">
+                        <h4>PRICE & VOLUME</h4>
+                        <img id="priceChart" src="" alt="Price Chart">
+                    </div>
+                </section>
+
+                <!-- Middle Row -->
+                <section class="dual-grid">
+                    <div class="chart-card">
+                        <h4>VOLATILITY ANALYSIS</h4>
+                        <img id="volChart" src="" alt="Volatility Chart">
+                    </div>
+                    <div class="chart-card">
+                        <h4>REGIME DISTRIBUTION</h4>
+                        <div class="pie-container">
+                            <img id="distChart" src="" alt="Distribution Chart">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Bottom Row -->
+                <section class="chart-section">
+                    <div class="chart-card wide">
+                        <h4>BACKTEST PERFORMANCE</h4>
+                        <img id="backtestChart" src="" alt="Backtest Chart">
+                    </div>
+                </section>
+
+                <!-- Rationale -->
+                <section class="rationale-card">
+                    <h4>SYSTEM RATIONALE</h4>
+                    <p id="explanationText"></p>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
